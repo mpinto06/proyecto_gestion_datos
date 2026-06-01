@@ -1,0 +1,5 @@
+criticality_level,description,min_kwh_threshold,max_kwh_threshold
+NORMAL,Standard expected consumption,0.0000,2.0000
+MEDIUM,Slightly elevated consumption,2.0001,5.0000
+HIGH,High consumption requiring attention,5.0001,10.0000
+CRITICAL,Extreme consumption or potential anomaly,10.0001,9999.9999

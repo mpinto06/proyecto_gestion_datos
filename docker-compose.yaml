@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # Tu Base de Datos
+  db:
+    image: postgres:18
+    container_name: smartcity_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: superpassword123
+      POSTGRES_DB: datamart_resiliencia
+    ports:
+      # Si no detuviste el servicio de Windows, recuerda cambiar esto a "5433:5432"
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d datamart_resiliencia"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Tu herramienta ETL
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: smartcity_n8n
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=0.0.0.0
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - N8N_RESTRICT_FILE_ACCESS_TO=/data
+    volumes:
+      - n8n_data:/home/node/.n8n
+      # Esta línea conecta la carpeta de tu PC con el contenedor de n8n
+      - ./datos_smartcity:/data
+    depends_on:
+      - db
+
+  web:
+    image: smartgrid-bi:latest
+    container_name: smartgrid_web
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: datamart_resiliencia
+      DB_USER: admin
+      DB_PASS: superpassword123
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  n8n_data:

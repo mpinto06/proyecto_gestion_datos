@@ -1,0 +1,1148 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        384
+      ],
+      "id": "2367b500-7a60-4dc6-8fee-528ff283d15a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/geography.csv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "80942319-9a88-46af-9e24-40451db32b25",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/criticality.csv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        208
+      ],
+      "id": "56754fb0-bbc0-43c9-8c5d-ecd45b952aab",
+      "name": "Read/Write Files from Disk1"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/infrastructure.csv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        384
+      ],
+      "id": "3f01a2cf-4300-4d16-b33c-dae378584375",
+      "name": "Read/Write Files from Disk2"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/time.csv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        592
+      ],
+      "id": "6bc9529a-c59c-44ed-b775-ec846208c7b0",
+      "name": "Read/Write Files from Disk3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "ad8eeae6-75ab-4d65-930b-428d1d27eacc",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        192
+      ],
+      "id": "ebb0dfc9-4f9f-4d3a-ba26-8715b2df1b65",
+      "name": "Extract from File1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        384
+      ],
+      "id": "dda5888c-c7bf-494a-b392-1f7d5d4c65d7",
+      "name": "Extract from File2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        592
+      ],
+      "id": "0692a639-2017-41a9-9181-ca19ce1ba6a6",
+      "name": "Extract from File3"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/informations_households.csv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        768
+      ],
+      "id": "bc9d023d-d581-4870-a691-4b144d1af30a",
+      "name": "Read/Write Files from Disk4"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        768
+      ],
+      "id": "2f97bea3-9268-4138-8158-0640491786fa",
+      "name": "Extract from File4"
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "Acorn",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        416,
+        768
+      ],
+      "id": "dfff8847-99b0-40e2-a7f7-6c4880ce6a5c",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "dim_geografia",
+          "mode": "list",
+          "cachedResultName": "dim_geografia"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ciudad": "={{ $json.city }}",
+            "nombre_distrito": "={{ $json.district_name }}",
+            "codigo_postal": "={{ $json.postal_code }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_geografia",
+              "displayName": "id_geografia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ciudad",
+              "displayName": "ciudad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nombre_distrito",
+              "displayName": "nombre_distrito",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "codigo_postal",
+              "displayName": "codigo_postal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        416,
+        0
+      ],
+      "id": "e30229dc-ebac-4805-a40d-32daa447d87c",
+      "name": "Insert rows in a table",
+      "credentials": {
+        "postgres": {
+          "id": "OMtNWjzKNgtOPrOu",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "dim_criticidad",
+          "mode": "list",
+          "cachedResultName": "dim_criticidad"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "umbral_min_kwh": "={{ $json.min_kwh_threshold }}",
+            "umbral_max_kwh": "={{ $json.max_kwh_threshold }}",
+            "nivel_criticidad": "={{ $json.criticality_level }}",
+            "descripcion": "={{ $json.description }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_criticidad",
+              "displayName": "id_criticidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nivel_criticidad",
+              "displayName": "nivel_criticidad",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descripcion",
+              "displayName": "descripcion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "umbral_min_kwh",
+              "displayName": "umbral_min_kwh",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "umbral_max_kwh",
+              "displayName": "umbral_max_kwh",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        416,
+        192
+      ],
+      "id": "577eec68-23da-41ef-a2f4-071976e6eb64",
+      "name": "Insert rows in a table1",
+      "credentials": {
+        "postgres": {
+          "id": "OMtNWjzKNgtOPrOu",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "dim_infraestructura",
+          "mode": "list",
+          "cachedResultName": "dim_infraestructura"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "codigo_transformador": "={{ $json.transformer_code }}",
+            "tipo_infraestructura": "={{ $json.infra_type }}",
+            "estado_salud": "={{ $json.health_status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_infraestructura",
+              "displayName": "id_infraestructura",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "codigo_transformador",
+              "displayName": "codigo_transformador",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tipo_infraestructura",
+              "displayName": "tipo_infraestructura",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado_salud",
+              "displayName": "estado_salud",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "valido_desde",
+              "displayName": "valido_desde",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "valido_hasta",
+              "displayName": "valido_hasta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "es_actual",
+              "displayName": "es_actual",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        416,
+        384
+      ],
+      "id": "f8604213-9d50-4f0b-833c-42673131c493",
+      "name": "Insert rows in a table2",
+      "credentials": {
+        "postgres": {
+          "id": "OMtNWjzKNgtOPrOu",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "dim_tiempo",
+          "mode": "list",
+          "cachedResultName": "dim_tiempo"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "es_fin_semana": "={{ $json.is_weekend }}",
+            "anio": "={{ $json.year_val }}",
+            "trimestre": "={{ $json.quarter_val }}",
+            "mes": "={{ $json.month_val }}",
+            "dia": "={{ $json.day_val }}",
+            "hora": "={{ $json.hour_val }}",
+            "minuto": "={{ $json.minute_val }}",
+            "fecha_hora": "={{ $json.datetime_val }}",
+            "dia_semana": "={{ $json.day_of_week }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_tiempo",
+              "displayName": "id_tiempo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "fecha_hora",
+              "displayName": "fecha_hora",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "anio",
+              "displayName": "anio",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "trimestre",
+              "displayName": "trimestre",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "mes",
+              "displayName": "mes",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dia",
+              "displayName": "dia",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hora",
+              "displayName": "hora",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "minuto",
+              "displayName": "minuto",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dia_semana",
+              "displayName": "dia_semana",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "es_fin_semana",
+              "displayName": "es_fin_semana",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        416,
+        592
+      ],
+      "id": "b4573a47-99f4-4fdb-b12c-c2d09634e952",
+      "name": "Insert rows in a table3",
+      "credentials": {
+        "postgres": {
+          "id": "OMtNWjzKNgtOPrOu",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "dim_acorn",
+          "mode": "list",
+          "cachedResultName": "dim_acorn"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "codigo_acorn": "={{ $json.Acorn }}",
+            "grupo_acorn": "={{ $json.Acorn_grouped }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_acorn",
+              "displayName": "id_acorn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "codigo_acorn",
+              "displayName": "codigo_acorn",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "grupo_acorn",
+              "displayName": "grupo_acorn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        608,
+        768
+      ],
+      "id": "237f2514-a4fc-4936-a221-fdeabd194198",
+      "name": "Insert rows in a table4",
+      "credentials": {
+        "postgres": {
+          "id": "OMtNWjzKNgtOPrOu",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO dim_medidor (lcl_id, id_acorn, id_geografia, id_infraestructura)\nSELECT \n    $1,\n    a.id_acorn, \n    g.id_geografia, \n    i.id_infraestructura\nFROM dim_acorn a, dim_geografia g, dim_infraestructura i\nWHERE a.codigo_acorn = $2 \n  AND g.nombre_distrito = $3 \n  AND i.codigo_transformador = $4 \nON CONFLICT (lcl_id) DO NOTHING;",
+        "options": {
+          "queryReplacement": "={{ [ $json[\"LCLid\"], $json[\"Acorn\"], $json[\"district_name\"], $json[\"transformer_code\"] ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1200,
+        400
+      ],
+      "id": "ec61d15e-c027-401e-9bdb-d3f3d5fd1685",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "OMtNWjzKNgtOPrOu",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO fact_consumo_mediahora (id_medidor, id_tiempo, consumo_kwh)\nSELECT \n    m.id_medidor, \n    t.id_tiempo, \n    COALESCE(NULLIF($1::text, 'Null')::numeric, 0)\nFROM dim_medidor m\nJOIN dim_tiempo t ON t.fecha_hora = $2::timestamp\nWHERE m.lcl_id = $3;",
+        "options": {
+          "queryReplacement": "={{ [ \n  $(\"Extract from File5\").item.json[\"energy(kWh/hh)\"], \n  $(\"Extract from File5\").item.json[\"tstp\"], \n  $(\"Extract from File5\").item.json[\"LCLid\"] \n] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1088,
+        1008
+      ],
+      "id": "26f2ce1f-238b-4005-bf26-9cc743d114ab",
+      "name": "Execute a SQL query1",
+      "credentials": {
+        "postgres": {
+          "id": "OMtNWjzKNgtOPrOu",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/block_0.csv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        976
+      ],
+      "id": "470ef15f-09ba-4edd-bbf9-32f4feb21450",
+      "name": "Read/Write Files from Disk5"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        976
+      ],
+      "id": "0ace2134-d4fc-4ddc-8339-d75899ccf35f",
+      "name": "Extract from File5"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        608,
+        0
+      ],
+      "id": "3f096235-370a-487d-8466-cfe6f0cc08e7",
+      "name": "Limit"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        608,
+        192
+      ],
+      "id": "e6197c92-87e9-4bef-ac6a-7a4f0b68e6cd",
+      "name": "Limit1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        592,
+        384
+      ],
+      "id": "8bf592f2-f8a2-4cd4-a53b-6cf84efd22b6",
+      "name": "Limit2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        592,
+        592
+      ],
+      "id": "49c246ce-858b-4a10-97b7-a32365de125d",
+      "name": "Limit3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        784,
+        768
+      ],
+      "id": "924df288-595a-4a74-967d-73b1b5b308a4",
+      "name": "Limit4"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/informations_households.csv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        848,
+        416
+      ],
+      "id": "273f49cd-9915-4b7b-b80a-32149286bc7c",
+      "name": "Read/Write Files from Disk6"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        416
+      ],
+      "id": "488de3c1-31e3-4c58-b8da-5852640465ea",
+      "name": "Extract from File6"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO fact_evento_anomalo (\n    id_medidor, \n    id_tiempo, \n    id_criticidad, \n    consumo_kwh, \n    consumo_promedio_hogar, \n    desviacion_consumo, \n    tipo_evento\n)\nSELECT \n    m.id_medidor, \n    t.id_tiempo, \n    (\n        SELECT id_criticidad \n        FROM dim_criticidad \n        WHERE COALESCE(NULLIF($1::text, 'Null')::numeric, 0) BETWEEN umbral_min_kwh AND umbral_max_kwh \n        LIMIT 1\n    ),\n    COALESCE(NULLIF($1::text, 'Null')::numeric, 0) AS consumo_actual,\n    COALESCE(hist.promedio, 0) AS consumo_promedio_hogar,\n    (COALESCE(NULLIF($1::text, 'Null')::numeric, 0) - COALESCE(hist.promedio, 0)) AS desviacion_consumo,\n    CASE \n        WHEN COALESCE(NULLIF($1::text, 'Null')::numeric, 0) = 0 THEN 'CERO_CONSUMO'\n        WHEN (COALESCE(NULLIF($1::text, 'Null')::numeric, 0) - COALESCE(hist.promedio, 0)) > 5.0 THEN 'PICO'\n        WHEN (COALESCE(NULLIF($1::text, 'Null')::numeric, 0) - COALESCE(hist.promedio, 0)) < -2.0 THEN 'CAIDA'\n        ELSE 'ATIPICO'\n    END AS tipo_evento\nFROM dim_medidor m\nJOIN dim_tiempo t ON t.fecha_hora = $2::timestamp\n-- Subconsulta para calcular el promedio real histórico acumulado de ese hogar en la Smart Grid\nLEFT JOIN (\n    SELECT id_medidor, AVG(consumo_kwh) AS promedio \n    FROM fact_consumo_mediahora \n    GROUP BY id_medidor\n) hist ON hist.id_medidor = m.id_medidor\nWHERE m.lcl_id = $3;",
+        "options": {
+          "queryReplacement": "={{ [ \n  $(\"Extract from File5\").item.json[\"energy(kWh/hh)\"], \n  $(\"Extract from File5\").item.json[\"tstp\"], \n  $(\"Extract from File5\").item.json[\"LCLid\"] \n] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1088,
+        1168
+      ],
+      "id": "d129e0a4-44b0-4ec7-a1c3-04d45985124b",
+      "name": "Execute a SQL query2",
+      "credentials": {
+        "postgres": {
+          "id": "OMtNWjzKNgtOPrOu",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk1": {
+      "main": [
+        [
+          {
+            "node": "Extract from File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk2": {
+      "main": [
+        [
+          {
+            "node": "Extract from File2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk3": {
+      "main": [
+        [
+          {
+            "node": "Extract from File3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Insert rows in a table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk4": {
+      "main": [
+        [
+          {
+            "node": "Extract from File4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File4": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File1": {
+      "main": [
+        [
+          {
+            "node": "Insert rows in a table1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File2": {
+      "main": [
+        [
+          {
+            "node": "Insert rows in a table2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File3": {
+      "main": [
+        [
+          {
+            "node": "Insert rows in a table3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert rows in a table": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert rows in a table1": {
+      "main": [
+        [
+          {
+            "node": "Limit1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert rows in a table2": {
+      "main": [
+        [
+          {
+            "node": "Limit2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert rows in a table3": {
+      "main": [
+        [
+          {
+            "node": "Limit3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Insert rows in a table4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert rows in a table4": {
+      "main": [
+        [
+          {
+            "node": "Limit4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        []
+      ]
+    },
+    "Read/Write Files from Disk5": {
+      "main": [
+        [
+          {
+            "node": "Extract from File5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File5": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Execute a SQL query2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit1": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit2": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit3": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit4": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read/Write Files from Disk6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk6": {
+      "main": [
+        [
+          {
+            "node": "Extract from File6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File6": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "06facdae-517a-4d1f-9383-93a1d4422500",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "af751fc15a52ecf03d2b16a0539262308fefb918824d66799363fd22a115fd76"
+  },
+  "id": "ToiItNldKCSnJnqs",
+  "tags": []
+}
